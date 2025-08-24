@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイレシピブック</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+
+        <!-- ===== 画面1: レシピ一覧 ===== -->
+        <div id="screen-recipe-list">
+            <header>
+                <h1>My Recipe Book</h1>
+                <button id="add-recipe-button" class="primary-button">+ 新しいレシピを追加</button>
+            </header>
+            <main>
+                <!-- レシピがない時にメッセージを表示する場所 -->
+                <div id="empty-state-message" class="hidden">
+                    <p>まだレシピがありません。<br>最初のレシピを追加しましょう！</p>
+                </div>
+                <div id="recipe-grid"></div>
+            </main>
+        </div>
+
+        <!-- ===== 画面2: 新規・修正 ===== -->
+        <div id="screen-add-recipe" class="hidden">
+            <header>
+                <h2 id="form-title">新しいレシピを保存</h2>
+            </header>
+            <main>
+                <div class="form-group">
+                    <label>1. スクショ画像を選択</label>
+                    <input type="file" id="image-selector" accept="image/*">
+                </div>
+                <img id="image-preview" src="" alt="レシピ画像プレビュー">
+                <div class="form-group">
+                    <label for="recipe-title-input">2. レシピ名を入力</label>
+                    <input type="text" id="recipe-title-input" placeholder="例：ふわとろ親子丼">
+                </div>
+                <div class="form-group">
+                    <label for="recipe-tags-input">3. タグを入力 (スペース区切り)</label>
+                    <input type="text" id="recipe-tags-input" placeholder="例：鶏肉 卵 簡単 和食">
+                </div>
+                <div class="action-buttons">
+                    <button id="save-button" class="primary-button">この内容で保存する</button>
+                    <button id="cancel-button" class="secondary-button">キャンセル</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- ===== 画面3: レシピ詳細 ===== -->
+        <div id="screen-recipe-detail" class="hidden">
+            <header>
+                <button id="back-to-list-button" class="secondary-button">＜ 一覧へ戻る</button>
+                <h2 id="detail-recipe-title"></h2>
+            </header>
+            <main>
+                <img id="detail-recipe-image" src="" alt="レシピ詳細画像">
+                <div id="detail-tags-container">
+                    <h3>Tag</h3>
+                    <div id="detail-tags-text"></div>
+                </div>
+            </main>
+        </div>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

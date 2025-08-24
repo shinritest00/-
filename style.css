@@ -1,0 +1,68 @@
+/* ===== 基本スタイル (カフェ風デザイン) ===== */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+body {
+    font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Hiragino Sans', 'ヒラギノ角ゴシック', 'メイリオ', Meiryo, sans-serif;
+    background-color: #F9F5F0; /* 温かみのあるベージュ */
+    color: #5D4037; /* ダークブラウン */
+    margin: 0;
+    padding: 20px;
+}
+
+#app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #FEFBF6; /* 優しいアイボリー */
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+    padding: 20px 40px;
+}
+
+.hidden { display: none; }
+
+/* ===== ヘッダーとタイトル ===== */
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #F0E5D8; padding-bottom: 20px; margin-bottom: 30px; }
+h1, h2 { margin: 0; color: #D19A8B; /* ダスティーローズ */ }
+h1 { font-size: 28px; font-weight: 700; } 
+h2 { font-size: 24px; }
+h3 { color: #A8877A; border-bottom: 1px solid #EAE0D5; padding-bottom: 8px; }
+
+/* ===== ボタン共通スタイル ===== */
+button { border: none; border-radius: 12px; cursor: pointer; font-size: 16px; font-weight: 700; padding: 12px 20px; transition: all 0.2s ease; }
+button:active { transform: scale(0.97); }
+button:disabled { background-color: #D3C5BC; cursor: not-allowed; }
+.primary-button { background-color: #FFA07A; /* ライトサーモン */ color: white; }
+.primary-button:hover { background-color: #FA8072; box-shadow: 0 4px 15px rgba(250, 128, 114, 0.4); }
+.secondary-button { background-color: #BCAAA4; /* ブラウンがかったグレー */ color: #fff; }
+.secondary-button:hover { background-color: #A1887F; }
+
+/* ===== 画面1: レシピ一覧 ===== */
+#recipe-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 25px; }
+.recipe-card { display: flex; flex-direction: column; border: 1px solid #F0E5D8; border-radius: 16px; overflow: hidden; background-color: #fff; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+.recipe-card-clickable { cursor: pointer; transition: opacity 0.2s; }
+.recipe-card-clickable:hover { opacity: 0.85; }
+.recipe-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.recipe-card-content { padding: 15px; flex-grow: 1; }
+.recipe-card .title { font-weight: 700; font-size: 18px; margin: 0 0 10px; }
+.recipe-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.recipe-card-tags .tag { background-color: #FFEADD; color: #C08A7C; font-size: 12px; padding: 5px 10px; border-radius: 99px; /* ピル形状 */ }
+.recipe-card-actions { display: flex; gap: 10px; padding: 10px 15px; background-color: #FCF8F3; }
+.action-button { font-size: 14px; padding: 8px 12px; flex-grow: 1; color: white; border-radius: 8px; }
+.edit-btn { background-color: #BDE0FE; /* パステルブルー */ }
+.delete-btn { background-color: #FFC4C4; /* パステルレッド */ }
+#empty-state-message { text-align: center; color: #A8877A; font-size: 18px; padding: 50px 0; }
+
+/* ===== 画面2: 新規・修正 ===== */
+.form-group { margin-bottom: 25px; }
+.form-group label { display: block; font-weight: 700; font-size: 18px; margin-bottom: 10px; color: #A8877A; }
+#image-selector { font-size: 16px; width: 100%; }
+#image-preview { width: 100%; max-height: 400px; object-fit: contain; border: 3px dotted #E0D4C7; border-radius: 16px; margin-top: 10px; padding: 10px; box-sizing: border-box; display: none; }
+#recipe-title-input, #recipe-tags-input { width: 100%; padding: 12px; font-size: 16px; border: 1px solid #E0D4C7; border-radius: 12px; box-sizing: border-box; background-color: #FFFDF9; }
+#recipe-title-input:focus, #recipe-tags-input:focus { border-color: #FFA07A; outline: none; box-shadow: 0 0 0 3px rgba(255, 160, 122, 0.2); }
+.action-buttons { display: flex; gap: 15px; margin-top: 30px; }
+
+/* ===== 画面3: 詳細 ===== */
+#detail-recipe-image { width: 100%; border-radius: 16px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+#detail-tags-container { background-color: #FDFCF9; padding: 20px; border-radius: 12px; margin-top: 20px; border: 1px solid #F0E5D8; }
+#detail-tags-text { display: flex; flex-wrap: wrap; gap: 10px; }
+#detail-tags-text .tag { background-color: #FFA07A; color: white; font-size: 16px; padding: 8px 14px; border-radius: 8px; }
